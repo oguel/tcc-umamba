@@ -1,0 +1,72 @@
+{
+  "repository": "https://github.com/oguel/tcc-umamba",
+  "source_data": "Imagens Sentinel-2 e máscaras de referência fornecidas pela Emater-MG; o lote integral de treinamento não integra os anexos.",
+  "files": [
+    {
+      "file": "01_pesos_e_historicos_100_epocas.zip",
+      "original_file": "backup_COMPLETO_UNET_UMAMBA.zip",
+      "title": "Treinamento inicial das duas redes",
+      "description": "Pesos selecionados nas épocas 79 e 87, últimos estados da época 100, históricos, configurações e ambientes. São os pesos vinculados ao teste espacial e às aplicações de 2024.",
+      "bytes": 53710616,
+      "sha256": "234cb97b21931b4c3b9ec8140003b17ca5319a03cfa899b297140160a6b61a1a",
+      "renamed_copy_only": true,
+      "download_url": "https://github.com/oguel/tcc-umamba/releases/download/resultados-tcc-2026-v1/01_pesos_e_historicos_100_epocas.zip"
+    },
+    {
+      "file": "02_continuacao_ate_300_epocas.zip",
+      "original_file": "tcc_base_original_300_20261109T130749468601Z_umamba.zip",
+      "title": "Continuação das duas redes até 300 épocas",
+      "description": "Históricos completos até 300 épocas de U-Net e U-Mamba; melhores pesos de validação nas épocas 103 e 275. Não houve novo teste espacial desses pesos.",
+      "bytes": 53880332,
+      "sha256": "22fab13fcdbf7370a659b2c4718f2763e203a9722b4c0121187646ff8e30d11e",
+      "renamed_copy_only": true,
+      "download_url": "https://github.com/oguel/tcc-umamba/releases/download/resultados-tcc-2026-v1/02_continuacao_ate_300_epocas.zip"
+    },
+    {
+      "file": "03_teste_espacial_100_epocas.zip",
+      "original_file": "avaliacao_final_20261107T015017767631Z.zip",
+      "title": "Teste espacial com máscaras",
+      "description": "Protocolo, métricas, probabilidades, predições, máscaras de referência e painéis dos 20 recortes. Usa os pesos das épocas 79 e 87.",
+      "bytes": 85733172,
+      "sha256": "6d778d4abf1dc56f3874c21472ea73a7ce579b378a0ca9bf3e499d2a69116fc3",
+      "renamed_copy_only": true,
+      "download_url": "https://github.com/oguel/tcc-umamba/releases/download/resultados-tcc-2026-v1/03_teste_espacial_100_epocas.zip"
+    },
+    {
+      "file": "04_aplicacao_sentinel2_rgi_2024.zip",
+      "original_file": "sentinel2_rgi_20261107T030320383782Z.zip",
+      "title": "Aplicação exploratória no mosaico regional de 2024",
+      "description": "Mapas de probabilidades, classes, cobertura, origem das cenas e concordância entre redes. Sem máscaras contemporâneas para medir acurácia.",
+      "bytes": 194883881,
+      "sha256": "e3bfce7a85c96de10c4784ec0ff41a644b7085ec0abb7eea90dbf5dbe9d794ad",
+      "renamed_copy_only": true,
+      "download_url": "https://github.com/oguel/tcc-umamba/releases/download/resultados-tcc-2026-v1/04_aplicacao_sentinel2_rgi_2024.zip"
+    },
+    {
+      "file": "05_aplicacao_monte_belo_512_2024.zip",
+      "original_file": "monte_belo_patch512_20261107T051431526301Z.zip",
+      "title": "Aplicação exploratória em Monte Belo",
+      "description": "Entrada de 512 × 512 pixels, mapas, probabilidades, concordância e relatório. Execução separada do mosaico; sem referência contemporânea.",
+      "bytes": 5539402,
+      "sha256": "c493b3433d77dcdc43fde424c6067c3be9a23829594a81734730a082acf6a97a",
+      "renamed_copy_only": true,
+      "download_url": "https://github.com/oguel/tcc-umamba/releases/download/resultados-tcc-2026-v1/05_aplicacao_monte_belo_512_2024.zip"
+    },
+    {
+      "file": "06_manifestos_e_conferencia.zip",
+      "original_file": null,
+      "title": "Divisão espacial e conferência das métricas",
+      "description": "Manifesto da divisão e registros de conferência dos valores apresentados; não contém os GeoTIFFs de treinamento.",
+      "bytes": 7930,
+      "sha256": "73c55a57adefc7acc2be99eb5089aaf98d66e58b295e8589bfc40e09aaf32a40",
+      "renamed_copy_only": false,
+      "download_url": "https://github.com/oguel/tcc-umamba/releases/download/resultados-tcc-2026-v1/06_manifestos_e_conferencia.zip"
+    }
+  ],
+  "inventory_date": "2026-11-30",
+  "scope": "Inventário dos pacotes preparados a partir dos artefatos já produzidos; os hashes identificam os arquivos, independentemente do local de hospedagem.",
+  "release_url": "https://github.com/oguel/tcc-umamba/releases/tag/resultados-tcc-2026-v1",
+  "release_tag": "resultados-tcc-2026-v1",
+  "release_id": 463942893,
+  "publication_verified": true
+}
