@@ -10,15 +10,19 @@ Os [pacotes de pesos, históricos, métricas e mapas](https://github.com/oguel/t
 
 | Etapa | Entrada ou código | Evidência a conferir |
 |---|---|---|
-| Base principal | No Drive do projeto, abra `00_DADOS_OFICIAIS_RGI_GUAXUPE`. Use as duas partes de `Municipios` e a variante `Patches_P512_S300_NN`. | 206 pares na RGI, com 89 para treino, 20 para validação, 20 para teste e 77 excluídos. |
+| Base principal | Recortes Sentinel-2 de 512 × 512, deslocamento de 300 pixels, com máscaras Emater-MG. A base integral não está na release pública; consulte [disponibilidade e requisitos](docs/REPRODUCAO.md#1-o-que-está-disponível). | 206 pares na RGI, com 89 para treino, 20 para validação, 20 para teste e 77 excluídos. |
 | Treinamento inicial | [Notebook 13 na revisão usada](notebooks/13_kaggle_training.ipynb) | Os pesos selecionados foram das épocas 79 (U-Net) e 87 (U-Mamba). |
 | Teste espacial com máscaras | [Notebook 14](notebooks/14_evaluate_locked_test.ipynb) e [revisão executada](https://github.com/oguel/tcc-umamba/tree/afd587d856835aea0f7c0eafb5d065a9fd598969) | IoU de café de 74,89% (U-Net) e 71,11% (U-Mamba). Conferir `protocolo.json` e `resultado_modelo.json` no backup do teste. |
 | Extensão até 300 épocas | [Pacote 02 com as duas redes até 300 épocas](https://github.com/oguel/tcc-umamba/releases/download/resultados-tcc-2026-v1/02_continuacao_ate_300_epocas.zip) | Curvas e máximos na validação. O teste espacial usou os pesos das épocas 79 e 87. |
-| Aplicação em 2024 | [Notebook 15 na revisão usada](notebooks/15_infer_new_sentinel.ipynb) | Previsões exploratórias sem máscaras contemporâneas. Consultar `04_GALERIA_TCC/05_SENTINEL2_RGI`. |
+| Aplicação em 2024 | [Notebook 15 na revisão usada](notebooks/15_infer_new_sentinel.ipynb) | Previsões exploratórias sem máscaras contemporâneas. Consultar o pacote 04 da release. |
 
 Para reproduzir, selecione a revisão da etapa, use cópias dos dados no Kaggle e confira os identificadores da divisão e dos pesos no protocolo antes de executar. A U-Mamba requer Linux, GPU CUDA e o ambiente indicado pelo notebook. O Apêndice A da monografia identifica os backups, as versões executadas e os resultados correspondentes.
 
 Consulte o [roteiro de reprodução](docs/REPRODUCAO.md), que inclui as entradas de Monte Belo (16) e continuação até 300 épocas (19), os requisitos e as revisões de cada etapa.
+
+## Conferir resultados sem GPU
+
+O [roteiro de reprodução](docs/REPRODUCAO.md#2-conferir-os-números-sem-gpu) permite baixar os pacotes e recalcular as métricas arquivadas com Python, sem treinar ou executar as redes. O script [conferir_resultados_publicados.py](scripts/conferir_resultados_publicados.py) valida os arquivos, os históricos e as matrizes de confusão. Essa conferência não substitui uma nova inferência nem a validação das máscaras.
 
 ## Materiais anteriores
 
