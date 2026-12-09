@@ -89,6 +89,18 @@ Com Python e as dependências numpy, rasterio e matplotlib, mantenha os ZIPs 01�
 python scripts/reproduzir_materiais_publicos.py --dados 07_base_principal_206_pares.zip --pacotes pacotes --saida evidencias_recalculadas
 ```
 
-O programa recompõe geometria dos 206 recortes, composição das classes nos conjuntos, catálogo, distâncias e gráficos/tabelas a partir dos registros. Não treina nem executa inferência. O índice do pacote 08 relaciona cada figura, tabela e quadro ao arquivo e à origem. As imagens finais arquivadas não devem ser confundidas com uma promessa de reprodução visual idêntica: os geradores originais das Figuras 1 e 2 não foram recuperados. O pacote 08 inclui ainda a recomposição do painel de Monte Belo a partir das previsões arquivadas; isso dispensa obter uma cena nova para consultar aquele painel.
+O programa recompõe geometria dos 206 recortes, composição das classes nos conjuntos, catálogo, distâncias e gráficos/tabelas a partir dos registros. Não treina nem executa inferência. O [índice atualizado no repositório](acervo/INDICE_EVIDENCIAS_MONOGRAFIA.csv) relaciona cada figura, tabela e quadro ao arquivo e à origem. O pacote 08 é um registro preservado da versão anterior; a Figura 4 corrigida deve ser consultada no repositório, conforme a seção 7 abaixo. As imagens finais arquivadas não devem ser confundidas com uma promessa de reprodução visual idêntica: os geradores originais das Figuras 1 e 2 não foram recuperados. O pacote 08 inclui ainda a recomposição do painel de Monte Belo a partir das previsões arquivadas; isso dispensa obter uma cena nova para consultar aquele painel.
 
 As configurações antigas que mencionam MapBiomas pertencem ao histórico do código; o experimento principal usa o leitor de pares oficiais com máscaras Emater-MG, identificado no protocolo. A publicação não revalida essas referências nem inclui o levantamento vetorial bruto usado antes da preparação das entradas históricas.
+
+## 7. Diagrama da U-Mamba corrigido em dezembro de 2026
+
+A [Figura 4 atual, em SVG](figuras/figura_04_umamba_corrigida.svg) representa a implementação executada: etapa convolucional inicial separada; Mamba após os níveis 2 e 4 do codificador; duas concatenações, nos decodificadores de 64 × 64 e 128 × 128; ampliação final para 256 × 256 sem conexão de atalho. A versão anterior mostrava uma conexão adicional que não pertence a essa execução. A correção descreve os pesos preservados; não modifica a arquitetura executada, os pesos ou as métricas.
+
+O [gerador autoral corrigido](../scripts/gerar_figura_umamba.py) produz PNG e SVG, sem treinar ou executar redes. Requer Python, Pillow e os arquivos de fonte Arial `arial.ttf` e `arialbd.ttf`:
+
+```text
+python scripts/gerar_figura_umamba.py --saida figuras_atualizadas --fontes C:/Windows/Fonts
+```
+
+Em outro sistema, forneça em `--fontes` a pasta que contém esses dois arquivos; as fontes não são redistribuídas. A fonte instalada e a versão de Pillow podem afetar a rasterização. O SVG publicado permite consultar o diagrama sem instalar o gerador. O pacote 08 não foi substituído e conserva sua assinatura de integridade original.
