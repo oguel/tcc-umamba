@@ -15,7 +15,7 @@ Baixe os anexos numerados da [release de resultados](https://github.com/oguel/tc
 | 05 | Recorte de Monte Belo | Entrada de 512 × 512 pixels e produtos da aplicação exploratória. |
 | 06 | Divisão e conferência | Atribuição dos 206 pares aos conjuntos e registros de conferência. |
 
-**Limite atual de acesso:** o lote integral de 206 pares de imagens e máscaras não integra esses anexos. Não há, neste roteiro, um download público da base completa. Os pacotes permitem conferir resultados arquivados, mas não constituem uma distribuição pública autossuficiente para repetir o treinamento. As máscaras do subconjunto de teste não substituem as entradas multiespectrais e os demais pares. Esse limite de publicação não é uma afirmação sobre licença ou proibição de redistribuição dos dados.
+**Base completa publicada:** o pacote 07 da [versão de reprodução](https://github.com/oguel/tcc-umamba/releases/tag/reproducao-tcc-2026-v2) fornece os 206 pares originais. O pacote 08 reúne as evidências e os códigos de recomposição; o 09 contém o ensaio histórico separado. Consulte o [catálogo](ACERVO_RESULTADOS.md#complemento-público-de-reprodução) e os hashes dessa versão. Extraia o pacote 07 antes de anexá-lo aos notebooks históricos, preservando as duas partes e a organização interna.
 
 ## 2. Conferir os números sem GPU
 
@@ -41,7 +41,7 @@ O resultado deve terminar com `verified: true`, apresentado em JSON. As melhores
 
 ## 3. Dados necessários para executar as redes
 
-As imagens são Sentinel-2 Level-2A, da quadrícula 23KLS. As máscaras de referência foram fornecidas pela Emater-MG. A base principal reúne quatro cenas: Cabo Verde, 05/07/2022; Guaxupé, 30/07/2022; Juruaia, 25/06/2022; Muzambinho e Nova Resende, 13/09/2023. Os identificadores completos estão nos registros dos dados e no Apêndice A da versão histórica; as datas acima são de aquisição, não de processamento.
+As imagens são Sentinel-2 Level-2A, da quadrícula 23KLS. As máscaras de referência foram fornecidas pela Emater-MG. A base principal reúne quatro cenas: Cabo Verde, 05/07/2022; Guaxupé, 30/07/2022; Juruaia, 25/06/2022; Muzambinho e Nova Resende, 13/09/2023. Os identificadores completos estão no [catálogo público de cenas](acervo/CATALOGO_CENAS_BASE_PRINCIPAL.csv) e no pacote 08; as datas acima são de aquisição, não de processamento.
 
 Cada par contém um recorte de 512 × 512 pixels e uma máscara alinhada. O deslocamento entre janelas é de 300 pixels. As imagens de origem têm dez bandas; o leitor seleciona as quatro primeiras, B02, B03, B04 e B08, em grade de 10 m. A máscara de referência tem uma banda: 1 = café, 0 = não café na área válida e 255 = ignorar. NoData e zeros inválidos da imagem são excluídos antes dos cálculos.
 
@@ -78,5 +78,17 @@ Os notebooks 16 e 19 preservam também os scripts auxiliares de suas execuções
 
 O teste espacial e os produtos de 2024 usam os pesos das épocas 79 e 87. Os melhores pesos encontrados até 300 épocas, 103 e 275, foram comparados somente na validação. A continuação não é uma repetição independente com outra semente. Reexecutar o teste já conhecido não o transforma em novo teste cego.
 
-O ensaio com dados históricos de 2016–2018 é separado do experimento principal e mudou a divisão e a validação. Seus arquivos não estão incluídos nos seis pacotes da release acima. As aplicações de 2024 não ampliaram a base de treino e não têm máscaras contemporâneas para medir acurácia. Uma nova GPU, versão de biblioteca ou sequência aleatória pode produzir diferenças numéricas; não se promete identidade de um novo treinamento.
+O ensaio com dados históricos de 2016–2018 é separado do experimento principal e mudou a divisão e a validação. Seus 125 pares históricos preparados, código, divisão e resultados estão no pacote 09 da versão de reprodução. A divisão desse ensaio mudou e inclui recortes do teste principal no treino; não permite isolar causalmente o efeito de ampliar a base. As aplicações de 2024 não ampliaram a base de treino e não têm máscaras contemporâneas para medir acurácia. Uma nova GPU, versão de biblioteca ou sequência aleatória pode produzir diferenças numéricas; não se promete identidade de um novo treinamento.
 
+
+## 6. Recompor evidências a partir da base publicada
+
+Com Python e as dependências numpy, rasterio e matplotlib, mantenha os ZIPs 01–06 na pasta `pacotes` e o ZIP 07 intacto. Execute, a partir da raiz do repositório:
+
+```text
+python scripts/reproduzir_materiais_publicos.py --dados 07_base_principal_206_pares.zip --pacotes pacotes --saida evidencias_recalculadas
+```
+
+O programa recompõe geometria dos 206 recortes, composição das classes nos conjuntos, catálogo, distâncias e gráficos/tabelas a partir dos registros. Não treina nem executa inferência. O índice do pacote 08 relaciona cada figura, tabela e quadro ao arquivo e à origem. As imagens finais arquivadas não devem ser confundidas com uma promessa de reprodução visual idêntica: os geradores originais das Figuras 1 e 2 não foram recuperados. O pacote 08 inclui ainda a recomposição do painel de Monte Belo a partir das previsões arquivadas; isso dispensa obter uma cena nova para consultar aquele painel.
+
+As configurações antigas que mencionam MapBiomas pertencem ao histórico do código; o experimento principal usa o leitor de pares oficiais com máscaras Emater-MG, identificado no protocolo. A publicação não revalida essas referências nem inclui o levantamento vetorial bruto usado antes da preparação das entradas históricas.
