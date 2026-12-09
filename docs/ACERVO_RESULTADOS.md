@@ -50,4 +50,8 @@ A [versão de reprodução](https://github.com/oguel/tcc-umamba/releases/tag/rep
 
 O manifesto e o arquivo SHA256SUMS_V2.txt dessa versão identificam os anexos. O pacote 07 conserva os bytes da base auditada, com alteração apenas do nome externo do ZIP. Extraia-o preservando sua organização antes de anexar os dados aos notebooks históricos; o reconhecimento automático do nome antigo do ZIP não deve ser presumido.
 
-O [índice atual de evidências](acervo/INDICE_EVIDENCIAS_MONOGRAFIA.csv) e seu equivalente no pacote 08 substituem, para navegação na monografia atual, as remissões antigas da matriz do pacote 06. O pacote 06 continua preservado como registro histórico. As Figuras 1 e 2 estão disponíveis como imagens finais; seus geradores originais não foram recuperados. O pacote 09 fornece entradas já preparadas e não inclui o levantamento vetorial bruto anterior a elas.
+O [índice atual de evidências](acervo/INDICE_EVIDENCIAS_MONOGRAFIA.csv) orienta a navegação na monografia revisada e substitui as remissões antigas da matriz do pacote 06. O índice e os materiais incluídos no pacote 08 são a versão arquivada; as correções posteriores ficam indicadas no índice atual. O pacote 06 continua preservado como registro histórico. As Figuras 1 e 2 estão disponíveis como imagens finais; seus geradores originais não foram recuperados. O pacote 09 fornece entradas já preparadas e não inclui o levantamento vetorial bruto anterior a elas.
+
+### Correção descritiva da Figura 4
+
+A Figura 4 da monografia revisada em 09/12/2026 está disponível como [SVG corrigido](figuras/figura_04_umamba_corrigida.svg), com [código de geração](../scripts/gerar_figura_umamba.py) e [instruções](REPRODUCAO.md#7-diagrama-da-u-mamba-corrigido-em-dezembro-de-2026). A imagem antiga do pacote 08 permanece preservada, mas foi substituída na monografia: ela mostrava uma conexão de atalho que não existe na implementação executada. Essa correção não corresponde a novo treinamento ou inferência.
