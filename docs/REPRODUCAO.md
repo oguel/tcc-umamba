@@ -1,35 +1,82 @@
-# Reprodução dos experimentos da monografia
+# Reprodução e conferência dos experimentos
 
-As entradas abaixo ficam na branch principal para facilitar a importação. Cada notebook faz checkout de uma revisão imutável própria; a versão da interface do notebook e a versão do código executado não são necessariamente o mesmo commit.
+Este roteiro é o complemento executável do Apêndice A da monografia. O estudo avalia a U-Mamba, na variante UMambaEnc 2D, e utiliza a U-Net como referência comparativa. Resultados históricos são preservados; esta documentação não anuncia novos treinamentos ou inferências.
 
-| Etapa | Notebook | Revisão do código |
+## 1. O que está disponível
+
+Baixe os anexos numerados da [release de resultados](https://github.com/oguel/tcc-umamba/releases/tag/resultados-tcc-2026-v1), seguindo o [catálogo de downloads](ACERVO_RESULTADOS.md). Os ZIPs automáticos chamados **Source code** não contêm os pesos e os resultados.
+
+| Pacote | Etapa | O que permite consultar |
 |---|---|---|
-| Treinamento inicial | [13](../notebooks/13_kaggle_training.ipynb) | `19d42d664ddf95114cff1115b8cf2ed71d4e4274` |
-| Avaliação espacial | [14](../notebooks/14_evaluate_locked_test.ipynb) | `afd587d856835aea0f7c0eafb5d065a9fd598969` |
-| Mosaico Sentinel-2 de 2024 | [15](../notebooks/15_infer_new_sentinel.ipynb) | `fce8437a03bacf9ee5f1712d8812951b0a53ff81` |
-| Monte Belo, entrada 512 × 512 | [16](../notebooks/16_patch512_monte_belo.ipynb) | `fce8437a03bacf9ee5f1712d8812951b0a53ff81` + script preservado na célula |
-| Continuação da época 100 até 300 | [19](../notebooks/19_continuar_base_original_300.ipynb) | `19d42d664ddf95114cff1115b8cf2ed71d4e4274` + wrapper preservado |
+| 01 | Treinamento inicial | Históricos de 100 épocas, melhores pesos e estados finais das duas redes. |
+| 02 | Continuação até 300 épocas | Históricos completos, melhores pesos de validação e registro da retomada. |
+| 03 | Teste espacial | Matrizes de confusão, métricas, máscaras de referência do teste, probabilidades, previsões e painéis. |
+| 04 | Mosaico regional de 2024 | Cenas de origem, cobertura, mapas e concordância entre as previsões. |
+| 05 | Recorte de Monte Belo | Entrada de 512 × 512 pixels e produtos da aplicação exploratória. |
+| 06 | Divisão e conferência | Atribuição dos 206 pares aos conjuntos e registros de conferência. |
 
-## Consultar resultados sem executar redes
+**Limite atual de acesso:** o lote integral de 206 pares de imagens e máscaras não integra esses anexos. Não há, neste roteiro, um download público da base completa. Os pacotes permitem conferir resultados arquivados, mas não constituem uma distribuição pública autossuficiente para repetir o treinamento. As máscaras do subconjunto de teste não substituem as entradas multiespectrais e os demais pares. Esse limite de publicação não é uma afirmação sobre licença ou proibição de redistribuição dos dados.
 
-Baixe os anexos da [release](https://github.com/oguel/tcc-umamba/releases/tag/resultados-tcc-2026-v1), seguindo o [catálogo](ACERVO_RESULTADOS.md). Confira SHA-256 e nomes no manifesto. Históricos, configurações, relatórios e matrizes de confusão podem ser consultados sem CUDA. Não confunda os anexos com os ZIPs automáticos de código.
+## 2. Conferir os números sem GPU
 
-O pacote 01 contém os pesos selecionados nas épocas 79/87 e os estados finais da época 100. O pacote 02 contém a continuação até 300. Os produtos de teste e de 2024 utilizam os pesos 79/87; os melhores pesos de 103/275 foram analisados somente na validação.
+Pré-requisitos: Python 3.10 ou posterior e aproximadamente 200 MB para os pacotes 01, 02, 03 e 06. O conferidor usa somente a biblioteca padrão, não instala PyTorch, não extrai os arquivos e não carrega os pesos.
 
-## Entradas para uma repetição
+1. Baixe o código deste repositório e abra um terminal na pasta que contém `scripts/`.
+2. Crie uma pasta chamada `pacotes` e coloque nela os quatro ZIPs indicados, com os nomes da release.
+3. Execute:
 
-1. GPU CUDA em Linux x86_64, internet e armazenamento disponível; versões registradas: Python 3.13.16, PyTorch 2.10.0+cu126, CUDA 12.6 e mamba-ssm 2.3.2.post1. O notebook prepara e confere o ambiente; uma instalação sem erros não basta para validar os dados.
-2. Anexe como entrada o pacote `01_pesos_e_historicos_100_epocas.zip` ou as pastas extraídas. A detecção usa tamanho, SHA-256 e os hashes dos pesos, sem depender do nome antigo do ZIP. Os hashes esperados não foram relaxados.
-3. Para treino ou avaliação espacial, obtenha a base integral com o autor/orientador. Use as duas partes de Municipios, variante `Patches_P512_S300_NN`; não some variantes dos mesmos recortes. Os GeoTIFFs originais têm dez bandas; o leitor seleciona B02, B03, B04 e B08. Preserve rótulos 0, 1 e 255 e os metadados.
-4. Compare `dataset_fingerprint` e `split_sha256` aos protocolos antes de executar. O conjunto esperado contém 206 pares: 89 treino, 20 validação, 20 teste e 77 excluídos.
-5. Preserve as saídas anteriores. O notebook 14 mantém `EXECUTAR_TESTE=False` por padrão; o notebook 13 mantém `START_TRAINING=False`. Ative somente para uma repetição deliberada. A reprodução não constitui uma nova avaliação cega: o teste já foi exposto.
+```text
+python scripts/conferir_resultados_publicados.py --pacotes pacotes
+```
 
-Assinatura da base: `5a0f95d581f65ed1533caea509cdc04bc7d348b9ce36cf6d91181196328f58b0`.
+Para baixar automaticamente os anexos ausentes, use internet e acrescente `--baixar`:
 
-Assinatura da divisão: `1d7327d89c0abc795364a9751223fbd6725d1d0997a080e9a07cc4d98cc02f72`.
+```text
+python scripts/conferir_resultados_publicados.py --pacotes pacotes --baixar
+```
 
-## Correções da entrada de reprodução
+O conferidor valida os arquivos por SHA-256, identifica as redes pelos registros internos, verifica as sequências de épocas, encontra os máximos de IoU de validação e recalcula IoU, F1, precisão, sensibilidade e acurácia a partir das matrizes do teste. Também verifica as 206 identidades e as contagens 89/20/20/77 da divisão. Não depende dos nomes longos das pastas das execuções. Um arquivo ausente ou divergente interrompe a conferência com mensagem de erro; os arquivos existentes não são substituídos.
 
-A auditoria motivou a publicação dos notebooks finais na branch principal, a fixação da revisão de treinamento, o alinhamento da revisão regional ao relatório publicado e a aceitação do nome público do pacote 01. A continuação prepara explicitamente o runtime standalone antes de iniciar os modelos. Essas mudanças não alteram os scripts históricos, os dados, os pesos ou os resultados publicados.
+O resultado deve terminar com `verified: true`, apresentado em JSON. As melhores épocas devem ser 79 e 87 nas rodadas iniciais, e 103 e 275 nos históricos completos, para U-Net e U-Mamba, respectivamente. No teste por ocorrências de pixels, os IoUs arredondados são 74,89% e 71,11%. O sucesso verifica integridade e consistência aritmética; não valida os rótulos nem repete a inferência.
 
-Os notebooks 17/18 de ampliação da base constituem histórico exploratório separado, não a entrada da comparação principal. Não use seus conjuntos como substitutos da base principal.
+## 3. Dados necessários para executar as redes
+
+As imagens são Sentinel-2 Level-2A, da quadrícula 23KLS. As máscaras de referência foram fornecidas pela Emater-MG. A base principal reúne quatro cenas: Cabo Verde, 05/07/2022; Guaxupé, 30/07/2022; Juruaia, 25/06/2022; Muzambinho e Nova Resende, 13/09/2023. Os identificadores completos estão nos registros dos dados e no Apêndice A da versão histórica; as datas acima são de aquisição, não de processamento.
+
+Cada par contém um recorte de 512 × 512 pixels e uma máscara alinhada. O deslocamento entre janelas é de 300 pixels. As imagens de origem têm dez bandas; o leitor seleciona as quatro primeiras, B02, B03, B04 e B08, em grade de 10 m. A máscara de referência tem uma banda: 1 = café, 0 = não café na área válida e 255 = ignorar. NoData e zeros inválidos da imagem são excluídos antes dos cálculos.
+
+Para compatibilidade com o código histórico, preserve a organização original das duas partes do lote municipal. O identificador interno `Patches_P512_S300_NN` seleciona essa variante de recortes; não é uma classe de cobertura nem uma explicação do método. Não misture variantes alternativas. O leitor associa globalmente imagem e máscara por município/ano e nome do recorte, mesmo quando estão em partes diferentes. Os nomes de pasta são tratados pelo código; não é necessário digitá-los na monografia.
+
+A divisão publicada usa 89 pares de treino, 20 de validação, 20 de teste e 77 excluídos. O teste contém dois recortes de Juruaia e dezoito de Nova Resende. A separação tem margem mínima de 1 km entre conjuntos, sem eliminar as sobreposições dentro de cada conjunto. Os identificadores da base e da divisão constam no manifesto do pacote 06 e são conferidos pelo código; não se deve substituí-los por hashes calculados sobre uma base diferente.
+
+## 4. Executar cada etapa
+
+Os notebooks abaixo estão na branch principal. Cada um seleciona a revisão histórica da sua etapa. Não substitua essa revisão pela versão mais recente apenas para contornar erros.
+
+| Etapa | Notebook | Entradas adicionais | Saídas e alcance |
+|---|---|---|---|
+| Treinar U-Net ou U-Mamba | [13](../notebooks/13_kaggle_training.ipynb) | Base integral | Histórico de 100 épocas, melhores pesos e estado de retomada. Não usa o teste para selecionar pesos. |
+| Repetir o teste espacial | [14](../notebooks/14_evaluate_locked_test.ipynb) | Base integral e pacote 01 | Conferência inicial; com execução habilitada, métricas, GeoTIFFs e painéis dos 20 recortes. |
+| Aplicar ao mosaico de 2024 | [15](../notebooks/15_infer_new_sentinel.ipynb) | Pacote 01, internet e serviços de cenas | Mapas e relatórios exploratórios. Serviços externos podem mudar; consultar as cenas registradas no pacote 04. |
+| Aplicar em Monte Belo | [16](../notebooks/16_patch512_monte_belo.ipynb) | Pacote 01, internet e serviços de cenas | Previsões em 512 × 512, sem estimativa de acurácia. A entrada arquivada está no pacote 05. |
+| Continuar de 100 até 300 | [19](../notebooks/19_continuar_base_original_300.ipynb) | Base integral e pacote 01 completo | Mais 200 épocas por rede, mantendo a divisão e o estado anterior. Não realiza novo teste espacial. |
+
+Ambiente registrado para as redes: Linux x86_64, Python 3.13.16, PyTorch 2.10.0+cu126, CUDA 12.6, mamba-ssm 2.3.2.post1 e GPU Tesla T4. O conferidor da seção 2 não precisa desse ambiente. Nos notebooks de execução, selecionar GPU, habilitar internet, anexar os insumos e executar as células na ordem. A U-Mamba precisa concluir o teste técnico CUDA de passagem, gradientes e atualização de pesos. Falhas nessa preparação não devem ser contornadas misturando versões.
+
+O notebook 13 inicia com `START_TRAINING=False`; o 14, com `EXECUTAR_TESTE=False`. A conferência inicial deve terminar antes de habilitar a execução. Os históricos e estados de conclusão, e não apenas a ausência de erro em uma instalação, comprovam o fim da etapa. Preserve as saídas antigas e use novo diretório de resultado.
+
+## 5. Versões e identidade dos resultados
+
+| Etapa | Revisão histórica do código |
+|---|---|
+| Treinamento e continuação | `19d42d664ddf95114cff1115b8cf2ed71d4e4274` |
+| Avaliação espacial | `afd587d856835aea0f7c0eafb5d065a9fd598969` |
+| Aplicação regional de 2024 | `fce8437a03bacf9ee5f1712d8812951b0a53ff81` |
+| Código de origem U-Mamba | `28459e33ca03769800dd35e23c6e62491d1925b5`, repositório bowang-lab/U-Mamba |
+
+Os notebooks 16 e 19 preservam também os scripts auxiliares de suas execuções. As assinaturas dos arquivos publicados estão em `SHA256SUMS.txt`, na release, e a correspondência com os backups originais está no [manifesto do acervo](acervo/MANIFESTO_PUBLICADO.json).
+
+O teste espacial e os produtos de 2024 usam os pesos das épocas 79 e 87. Os melhores pesos encontrados até 300 épocas, 103 e 275, foram comparados somente na validação. A continuação não é uma repetição independente com outra semente. Reexecutar o teste já conhecido não o transforma em novo teste cego.
+
+O ensaio com dados históricos de 2016–2018 é separado do experimento principal e mudou a divisão e a validação. Seus arquivos não estão incluídos nos seis pacotes da release acima. As aplicações de 2024 não ampliaram a base de treino e não têm máscaras contemporâneas para medir acurácia. Uma nova GPU, versão de biblioteca ou sequência aleatória pode produzir diferenças numéricas; não se promete identidade de um novo treinamento.
+
