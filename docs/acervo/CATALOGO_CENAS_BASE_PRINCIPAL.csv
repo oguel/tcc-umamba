@@ -1,0 +1,7 @@
+municipio,ano_levantamento,data_aquisicao,cena_id,tile,fonte_imagem,fonte_mascara,arquivo_metadados
+Cabo Verde,2022,2022-07-05,S2A_MSIL2A_20220705T131301_R138_T23KLS_20220707T071301,23KLS,Sentinel-2 Level-2A,Emater-MG,part1/cabo_verde_2022/metadados_municipio.json
+Muzambinho,2023,2023-09-13,S2B_MSIL2A_20230913T131249_R138_T23KLS_20241105T112903,23KLS,Sentinel-2 Level-2A,Emater-MG,part1/muzambinho_2023/metadados_municipio.json
+Guaxupé,2022,2022-07-30,S2B_MSIL2A_20220730T131249_R138_T23KLS_20220731T133923,23KLS,Sentinel-2 Level-2A,Emater-MG,part2/guaxupe_2022/metadados_municipio.json
+Juruaia,2022,2022-06-25,S2A_MSIL2A_20220625T131301_R138_T23KLS_20220626T023151,23KLS,Sentinel-2 Level-2A,Emater-MG,part2/juruaia_2022/metadados_municipio.json
+Nova Resende,2023,2023-09-13,S2B_MSIL2A_20230913T131249_R138_T23KLS_20241105T112903,23KLS,Sentinel-2 Level-2A,Emater-MG,part2/nova_resende_2023/metadados_municipio.json
+
