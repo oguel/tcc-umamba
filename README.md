@@ -26,8 +26,12 @@ O [roteiro de reprodução](docs/REPRODUCAO.md#2-conferir-os-números-sem-gpu) p
 
 ## Materiais anteriores
 
+O MapBiomas foi examinado como referência na etapa exploratória: classe café da Coleção 9, ano cartográfico 2023, resolução nativa de 30 m. A exportação para uma grade de 10 m não criou novos detalhes. A inspeção visual mostrou diferenças nas bordas e nas áreas de transição dos cafezais e motivou a adoção das máscaras da Emater-MG no treinamento supervisionado. Não foi realizada comparação quantitativa que demonstrasse menor acurácia do MapBiomas. O [notebook histórico de máscaras](https://github.com/oguel/tcc-umamba/blob/df37706849aec4a9f67a7ae8d413a49b9ca58f89/notebooks/02_gee_reference_masks.ipynb) documenta a preparação exploratória; a figura de inspeção está preservada no pacote 08.
+
 Os [notebooks 00–12 de setembro](https://github.com/oguel/tcc-umamba/tree/df37706849aec4a9f67a7ae8d413a49b9ca58f89/notebooks) documentam a preparação exploratória, incluindo o MapBiomas, e os primeiros testes técnicos. Os guias [Kaggle](docs/KAGGLE.md) e [protocolo inicial](docs/PROTOCOLO_DEFINITIVO_RGI.md) descrevem a preparação anterior às execuções registradas acima. Consulte os notebooks das revisões indicadas para os experimentos da monografia.
 
 O lote integral de 206 pares de GeoTIFFs e máscaras está no pacote 07 da versão de reprodução. Credenciais não integram os materiais públicos. Os pesos e os artefatos dos resultados estão nos anexos da versão indicada acima; o pacote de avaliação inclui as máscaras do subconjunto de teste. Imagens de origem Sentinel-2 e máscaras de referência fornecidas pela Emater-MG. Código sob licença MIT.
 
 O [complemento de reprodução](https://github.com/oguel/tcc-umamba/releases/tag/reproducao-tcc-2026-v2) contém também as evidências organizadas (08) e o ensaio histórico separado (09). Consulte o catálogo e suas limitações de reconstrução.
+
+O [diagrama corrigido da U-Mamba](docs/figuras/figura_04_umamba_corrigida.svg) e seu [gerador](scripts/gerar_figura_umamba.py) acompanham a revisão descritiva de dezembro de 2026. Consulte o [índice atual](docs/acervo/INDICE_EVIDENCIAS_MONOGRAFIA.csv) para distinguir materiais corrigidos das versões históricas preservadas nos ZIPs.
