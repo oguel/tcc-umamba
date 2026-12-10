@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/oguel/tcc-umamba",
-  "source_data": "Imagens Sentinel-2 e máscaras de referência fornecidas pela Emater-MG; o lote integral de treinamento não integra os anexos.",
+  "source_data": "Imagens Sentinel-2 e máscaras de referência fornecidas pela Emater-MG. Os dados de entrada não são redistribuídos no repositório.",
   "files": [
     {
       "file": "01_pesos_e_historicos_100_epocas.zip",
@@ -21,16 +21,6 @@
       "sha256": "22fab13fcdbf7370a659b2c4718f2763e203a9722b4c0121187646ff8e30d11e",
       "renamed_copy_only": true,
       "download_url": "https://github.com/oguel/tcc-umamba/releases/download/resultados-tcc-2026-v1/02_continuacao_ate_300_epocas.zip"
-    },
-    {
-      "file": "03_teste_espacial_100_epocas.zip",
-      "original_file": "avaliacao_final_20261107T015017767631Z.zip",
-      "title": "Teste espacial com máscaras",
-      "description": "Protocolo, métricas, probabilidades, predições, máscaras de referência e painéis dos 20 recortes. Usa os pesos das épocas 79 e 87.",
-      "bytes": 85733172,
-      "sha256": "6d778d4abf1dc56f3874c21472ea73a7ce579b378a0ca9bf3e499d2a69116fc3",
-      "renamed_copy_only": true,
-      "download_url": "https://github.com/oguel/tcc-umamba/releases/download/resultados-tcc-2026-v1/03_teste_espacial_100_epocas.zip"
     },
     {
       "file": "04_aplicacao_sentinel2_rgi_2024.zip",
@@ -63,10 +53,37 @@
       "download_url": "https://github.com/oguel/tcc-umamba/releases/download/resultados-tcc-2026-v1/06_manifestos_e_conferencia.zip"
     }
   ],
-  "inventory_date": "2026-11-30",
-  "scope": "Inventário dos pacotes preparados a partir dos artefatos já produzidos; os hashes identificam os arquivos, independentemente do local de hospedagem.",
+  "inventory_date": "2026-12-10",
+  "scope": "Catálogo atual dos cinco anexos disponíveis na release de resultados; os pacotes retirados não são downloads ativos.",
   "release_url": "https://github.com/oguel/tcc-umamba/releases/tag/resultados-tcc-2026-v1",
   "release_tag": "resultados-tcc-2026-v1",
   "release_id": 463942893,
-  "publication_verified": true
+  "publication_verified": true,
+  "numeric_test_records": {
+    "directory": "docs/acervo/resultados_teste",
+    "files": {
+      "unet.json": "508d2ae52d5697020f7dcff99f8bbb4cdb157706cd936f2bb92e1af12eca5c54",
+      "umamba.json": "091d824c3f925684af01878d5da0e28748b8e9bd094f31bb2ca298c594d65844"
+    },
+    "contains_images_or_masks": false,
+    "original_values_preserved": true
+  },
+  "removed_packages": [
+    {
+      "package": "03",
+      "status": "retirado_sem_download"
+    },
+    {
+      "package": "07",
+      "status": "retirado_sem_download"
+    },
+    {
+      "package": "08",
+      "status": "retirado_sem_download"
+    },
+    {
+      "package": "09",
+      "status": "retirado_sem_download"
+    }
+  ]
 }

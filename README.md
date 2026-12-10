@@ -12,7 +12,7 @@ Os [pacotes de pesos, históricos, métricas e mapas](https://github.com/oguel/t
 |---|---|---|
 | Base principal | Recortes Sentinel-2 de 512 × 512, deslocamento de 300 pixels, com máscaras Emater-MG. Os dados de entrada não são redistribuídos; consulte [disponibilidade e requisitos](docs/REPRODUCAO.md#1-o-que-está-disponível). | 206 pares na RGI, com 89 para treino, 20 para validação, 20 para teste e 77 excluídos. |
 | Treinamento inicial | [Notebook 13 na revisão usada](notebooks/13_kaggle_training.ipynb) | Os pesos selecionados foram das épocas 79 (U-Net) e 87 (U-Mamba). |
-| Teste espacial com máscaras | [Notebook 14](notebooks/14_evaluate_locked_test.ipynb) e [revisão executada](https://github.com/oguel/tcc-umamba/tree/afd587d856835aea0f7c0eafb5d065a9fd598969) | IoU de café de 74,89% (U-Net) e 71,11% (U-Mamba). Os resultados estão na monografia; o antigo pacote 03 foi retirado por incluir máscaras. |
+| Teste espacial com máscaras | [Notebook 14](notebooks/14_evaluate_locked_test.ipynb) e [revisão executada](https://github.com/oguel/tcc-umamba/tree/afd587d856835aea0f7c0eafb5d065a9fd598969) | IoU de café de 74,89% (U-Net) e 71,11% (U-Mamba). Os resultados estão na monografia e nos [registros numéricos](docs/acervo/resultados_teste/). Não são publicadas máscaras de referência. |
 | Extensão até 300 épocas | [Pacote 02 com as duas redes até 300 épocas](https://github.com/oguel/tcc-umamba/releases/download/resultados-tcc-2026-v1/02_continuacao_ate_300_epocas.zip) | Curvas e máximos na validação. O teste espacial usou os pesos das épocas 79 e 87. |
 | Aplicação em 2024 | [Notebook 15 na revisão usada](notebooks/15_infer_new_sentinel.ipynb) | Previsões exploratórias sem máscaras contemporâneas. Consultar o pacote 04 da release. |
 
@@ -22,7 +22,7 @@ Consulte o [roteiro de reprodução](docs/REPRODUCAO.md), que inclui as entradas
 
 ## Conferir resultados sem GPU
 
-Os históricos públicos e os registros do pacote 06 permitem consultar os resultados sem GPU. O [conferidor histórico](scripts/conferir_resultados_publicados.py) foi escrito para a composição anterior das releases e exige o pacote 03, que não é mais distribuído. Não se deve usar `--baixar` esperando obter esse pacote; o procedimento antigo não funciona integralmente apenas com os anexos atuais. Consulte as [limitações de conferência](docs/REPRODUCAO.md#2-conferir-os-números-sem-gpu).
+Os pacotes 01, 02 e 06 e os [JSONs numéricos do teste](docs/acervo/resultados_teste/) permitem conferir épocas, matrizes de confusão e métricas sem GPU, sem publicar imagens ou máscaras. O [conferidor](scripts/conferir_resultados_publicados.py) baixa somente anexos atuais e lê os registros do teste no próprio código. Consulte o [passo a passo](docs/REPRODUCAO.md#2-conferir-os-números-sem-gpu).
 
 ## Materiais anteriores
 

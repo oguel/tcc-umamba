@@ -1,7 +1,8 @@
 """Confere arquivos e recalcula os resultados arquivados, sem executar redes.
 
 Python 3.10 ou posterior; somente biblioteca padrão. Não extrai ZIPs, não
-carrega pesos e não altera os pacotes. --baixar permite obter anexos ausentes.
+carrega pesos e não altera os pacotes. --baixar obtém apenas os anexos atuais.
+Os resultados do teste são lidos dos JSONs numéricos no repositório, sem máscaras.
 """
 from __future__ import annotations
 
@@ -18,7 +19,6 @@ RELEASE = "https://github.com/oguel/tcc-umamba/releases/download/resultados-tcc-
 FILES = {
     "01_pesos_e_historicos_100_epocas.zip": "234cb97b21931b4c3b9ec8140003b17ca5319a03cfa899b297140160a6b61a1a",
     "02_continuacao_ate_300_epocas.zip": "22fab13fcdbf7370a659b2c4718f2763e203a9722b4c0121187646ff8e30d11e",
-    "03_teste_espacial_100_epocas.zip": "6d778d4abf1dc56f3874c21472ea73a7ce579b378a0ca9bf3e499d2a69116fc3",
     "06_manifestos_e_conferencia.zip": "73c55a57adefc7acc2be99eb5089aaf98d66e58b295e8589bfc40e09aaf32a40",
 }
 
@@ -32,6 +32,8 @@ def digest(path: Path) -> str:
 
 
 def obtain(root: Path, name: str, download: bool) -> Path:
+    if name not in FILES:
+        raise ValueError(f"Pacote fora do catálogo atual: {name}; nenhum download foi solicitado.")
     target = root / name
     if not target.exists():
         if not download:
@@ -82,15 +84,29 @@ def metrics(confusion: dict) -> dict:
             "accuracy": divide(tp + tn, tp + fp + tn + fn)}
 
 
+def test_reports(root: Path | None = None) -> dict:
+    """Lê somente os dois registros numéricos; não baixa o antigo pacote 03."""
+    folder = root or Path(__file__).resolve().parents[1] / "docs/acervo/resultados_teste"
+    reports = {}
+    manifest = json.loads((folder / "MANIFESTO.json").read_text(encoding="utf-8"))
+    for model in ("unet", "umamba"):
+        path = folder / f"{model}.json"
+        if digest(path) != manifest["sha256"][path.name]:
+            raise ValueError(f"Registro numérico divergente: {model}")
+        reports[model] = json.loads(path.read_text(encoding="utf-8-sig"))
+    return reports
+
+
 def check(root: Path, download: bool = False) -> dict:
+    reports = test_reports()
     paths = {name[:2]: obtain(root, name, download) for name in FILES}
     result = {"scope": "conferencia_de_arquivos_e_aritmetica_sem_nova_inferencia", "models": {}}
-    with ZipFile(paths["01"]) as initial, ZipFile(paths["02"]) as extended, ZipFile(paths["03"]) as test:
+    with ZipFile(paths["01"]) as initial, ZipFile(paths["02"]) as extended:
         for model, expected in (("unet", (79, 103)), ("umamba", (87, 275))):
             a, b = history(initial, model, 100), history(extended, model, 300)
             if (a["best_epoch"], b["best_epoch"]) != expected:
                 raise ValueError(f"Seleção de melhores épocas divergente: {model}")
-            report = read_json(test, f"{model}/resultado_modelo.json")
+            report = reports[model]
             if int(report["checkpoint_epoch"]) != a["best_epoch"] or report["patches"] != 20:
                 raise ValueError(f"Protocolo de teste divergente: {model}")
             pooled = {}
@@ -113,12 +129,13 @@ def check(root: Path, download: bool = False) -> dict:
     result["verified"] = True
     result["does_not_repeat_training_or_inference"] = True
     result["full_training_dataset_included"] = False
+    result["test_source"] = "registros_numericos_sem_imagens_ou_mascaras"
     return result
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pacotes", type=Path, required=True, help="Pasta dos anexos públicos 01, 02, 03 e 06")
+    parser.add_argument("--pacotes", type=Path, required=True, help="Pasta dos anexos públicos 01, 02 e 06; os JSONs do teste acompanham o código")
     parser.add_argument("--baixar", action="store_true", help="Baixar somente pacotes ausentes; não substitui arquivos existentes")
     args = parser.parse_args()
     try:

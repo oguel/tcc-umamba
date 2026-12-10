@@ -1,40 +1,19 @@
-# Marco atual — 05/11/2026
+# Estado documentado — 10/12/2026
 
-## Alteração de fase
+O planejamento de novembro permanece em [PLAN.md](PLAN.md), identificado como registro histórico. O roteiro de consulta e reprodução é [docs/REPRODUCAO.md](docs/REPRODUCAO.md).
 
-Os experimentos realizados em setembro com imagens antigas estão encerrados como
-**testes exploratórios** (prova de execução da U-Net e U-Mamba). Nenhum resultado
-exploratório será apresentado como comparação científica definitiva.
+## Experimento registrado
 
-## Novo objeto experimental
+- U-Mamba é a arquitetura principal; U-Net é a referência comparativa.
+- Base principal: 206 pares, com 89 para treinamento, 20 para validação, 20 para teste e 77 excluídos na divisão espacial.
+- Treinamento inicial até 100 épocas; seleção das épocas 79 (U-Net) e 87 (U-Mamba).
+- Teste espacial com esses pesos: IoU de café de 74,89% e 71,11%, respectivamente.
+- Continuação até 300 épocas: melhores épocas de validação 103 e 275; sem novo teste espacial desses pesos.
+- Aplicações de 2024 são exploratórias, sem máscaras contemporâneas de referência.
+- O ensaio histórico com base ampliada mudou os dados e a divisão; não isola o efeito das imagens adicionais.
 
-- Região Geográfica Imediata de Guaxupé — código 310044.
-- Fonte: novos arquivos recebidos em `Municipios` e `Cenas`.
-- Recortes de 512×512, stride 300, GeoTIFF.
-- Máscara 0/1/255; pixels 255 são ignorados.
-- Recortes agregados em UM conjunto RGI para U-Net versus U-Mamba.
-- Três Pontas é extrarregional e não entra no resultado principal.
-- Kaggle é a plataforma preferencial para a próxima rodada de treinamento.
-- Sentinel-2 em novas datas para inferência futura é etapa posterior.
+## Disponibilidade atual
 
-## Infraestrutura preparada na branch de novembro
+As imagens e máscaras fornecidas pela Emater-MG não são redistribuídas no repositório. Os pacotes 03, 07, 08 e 09 foram retirados das releases. Permanecem os pacotes 01, 02, 04, 05 e 06, os códigos, a documentação e os [registros numéricos do teste](docs/acervo/resultados_teste/).
 
-- Reorganização conservadora dos diretórios principais do Google Drive.
-- Leitor GeoTIFF + filtro territorial + deduplicação.
-- Validação de pares, rótulos e georreferenciamento.
-- BCEDiceLoss e métricas que excluem `ignore_index=255`.
-- Divisão espacial com exclusão de sobreposição.
-- Scripts de auditoria e treino piloto da RGI.
-- Testes automatizados básicos.
-- Documentação de uso do Kaggle.
-
-## Pendências reais (não confundir com resultado concluído)
-
-1. Auditar todos os arquivos do lote recém-recebido (GeoTIFF/máscaras/metadados).
-2. Confirmar com a EMATER quais arquivos são imagens e quais são rótulos.
-3. Confirmar representatividade/cobertura da RGI e seleção de cenas.
-4. Validar os scripts com dados reais e executar os testes no runtime.
-5. Resolver compatibilidade da U-Mamba no Kaggle.
-6. Executar teste piloto de 2 épocas para U-Net, então treino comparável.
-7. Executar comparação científica com semente, folds, hiperparâmetros e métricas registradas.
-8. Depois: inferência em outras cenas Sentinel-2 e redação da monografia.
+O conferidor usa os três pacotes públicos 01, 02 e 06 e os JSONs numéricos presentes no código. Essa conferência não executa treinamento ou inferência, nem valida independentemente as máscaras. A repetição integral dos experimentos depende dos dados originais.

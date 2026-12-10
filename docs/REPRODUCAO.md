@@ -18,11 +18,26 @@ Baixe os anexos numerados da [release de resultados](https://github.com/oguel/tc
 
 ## 2. Conferir os números sem GPU
 
-Os pacotes 01 e 02 preservam os históricos de treinamento, e o pacote 06 reúne a divisão e registros de conferência. Esses registros podem ser consultados sem executar as redes.
+Os pacotes 01 e 02 preservam os históricos, e o pacote 06 reúne a divisão e registros de conferência. Os dois JSONs em [resultados_teste](acervo/resultados_teste/) conservam os registros numéricos originais do teste, sem imagens, máscaras, probabilidades por pixel ou pesos. Não se trata de uma nova avaliação.
 
-**Limitação do conferidor histórico:** `scripts/conferir_resultados_publicados.py` foi escrito para os pacotes 01, 02, 03 e 06. Como o pacote 03 foi retirado, a conferência completa e a opção `--baixar` não podem ser executadas apenas com os anexos atuais. O código histórico permanece documentado, mas não deve ser apresentado como uma verificação integral disponível sem os insumos correspondentes.
+Pré-requisitos: Python 3.10 ou posterior e aproximadamente 110 MB para os pacotes 01, 02 e 06. Baixe o código atual completo, para incluir os JSONs numéricos. O conferidor usa somente a biblioteca padrão, não carrega pesos e não executa redes.
 
-As melhores épocas registradas são 79 e 87 nas rodadas iniciais, e 103 e 275 nos históricos completos, para U-Net e U-Mamba, respectivamente. O teste por ocorrências de pixels produziu IoU de 74,89% e 71,11%, conforme a monografia. Conferir registros não substitui repetir a inferência nem validar as máscaras.
+1. Coloque os três ZIPs na pasta `pacotes`, preservando seus nomes.
+2. Na raiz do repositório, execute:
+
+```text
+python scripts/conferir_resultados_publicados.py --pacotes pacotes
+```
+
+Para baixar somente os três anexos públicos ausentes:
+
+```text
+python scripts/conferir_resultados_publicados.py --pacotes pacotes --baixar
+```
+
+O conferidor verifica SHA-256 dos pacotes e dos JSONs, as sequências das épocas e as 206 identidades da divisão, e recalcula as métricas a partir das matrizes de confusão. Ele não tenta obter os pacotes retirados. As melhores épocas devem ser 79 e 87 nas rodadas iniciais e 103 e 275 nos históricos completos, para U-Net e U-Mamba, respectivamente. No teste por ocorrências de pixels, os IoUs arredondados são 74,89% e 71,11%.
+
+`verified: true` significa integridade e consistência dos registros; não significa nova inferência, validação independente das máscaras ou reprodução do treinamento.
 
 ## 3. Dados necessários para executar as redes
 
@@ -59,7 +74,7 @@ O notebook 13 inicia com `START_TRAINING=False`; o 14, com `EXECUTAR_TESTE=False
 | Aplicação regional de 2024 | `fce8437a03bacf9ee5f1712d8812951b0a53ff81` |
 | Código de origem U-Mamba | `28459e33ca03769800dd35e23c6e62491d1925b5`, repositório bowang-lab/U-Mamba |
 
-Os notebooks 16 e 19 preservam também os scripts auxiliares de suas execuções. Os antigos manifestos e arquivos SHA256SUMS das releases foram retirados porque descreviam anexos removidos. O [manifesto histórico do acervo](acervo/MANIFESTO_PUBLICADO.json) registra a composição anterior e não deve ser interpretado como uma lista de downloads atualmente disponíveis.
+Os notebooks 16 e 19 preservam também os scripts auxiliares de suas execuções. O [manifesto atual](acervo/MANIFESTO_PUBLICADO.json) lista apenas os anexos disponíveis e seus hashes. Os JSONs numéricos do teste têm um [manifesto próprio](acervo/resultados_teste/MANIFESTO.json). Os antigos manifestos anexados às releases foram retirados.
 
 O teste espacial e os produtos de 2024 usam os pesos das épocas 79 e 87. Os melhores pesos encontrados até 300 épocas, 103 e 275, foram comparados somente na validação. A continuação não é uma repetição independente com outra semente. Reexecutar o teste já conhecido não o transforma em novo teste cego.
 
@@ -68,9 +83,15 @@ O ensaio com dados históricos de 2016–2018 é separado do experimento princip
 
 ## 6. Recompor evidências com os dados correspondentes
 
-A recomposição da geometria, da composição das classes e dos produtos do teste exige os dados originais e os registros correspondentes. O script histórico `scripts/reproduzir_materiais_publicos.py` utiliza os antigos pacotes 03 e 07, que não são mais distribuídos. Portanto, ele não oferece uma recomposição completa apenas com os materiais públicos atuais.
+A recomposição completa exige o ZIP original da base, fornecido pelo usuário; ele não é distribuído neste repositório. O programa `scripts/reproduzir_materiais_publicos.py` usa essa base, os pacotes públicos 02 e 06 e os registros numéricos do teste presentes no código. Ele não baixa dados Emater-MG e informa os insumos ausentes antes de produzir saídas.
 
-O [índice de evidências](acervo/INDICE_EVIDENCIAS_MONOGRAFIA.csv) foi elaborado para o acervo anterior; referências aos pacotes retirados são localizadores históricos, não downloads disponíveis. Os geradores originais das Figuras 1 e 2 não foram recuperados. A Figura 4 pode ser consultada e gerada conforme a seção seguinte.
+Com os dados correspondentes e numpy, rasterio e matplotlib instalados:
+
+```text
+python scripts/reproduzir_materiais_publicos.py --dados CAMINHO_DA_BASE_ORIGINAL.zip --pacotes pacotes --saida evidencias_recalculadas
+```
+
+O nome após `--dados` é um caminho local fornecido pelo usuário, não um arquivo para baixar. O programa recompõe geometrias, composição das classes, catálogo e gráficos/tabelas; não treina nem executa inferência. O [índice de evidências](acervo/INDICE_EVIDENCIAS_MONOGRAFIA.csv) distingue os números e códigos disponíveis dos elementos apresentados apenas na monografia. Os geradores originais das Figuras 1 e 2 não foram recuperados. A Figura 4 pode ser consultada e gerada conforme a seção seguinte.
 
 ## 7. Diagrama da U-Mamba corrigido em dezembro de 2026
 

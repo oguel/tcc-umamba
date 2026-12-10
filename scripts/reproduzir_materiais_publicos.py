@@ -1,7 +1,8 @@
 """Reconstrói evidências derivadas dos arquivos preservados, sem executar redes.
 
-Dependências: numpy, rasterio, matplotlib. Recebe os pacotes publicados; não
-utiliza diretórios particulares do autor. Recortes e rótulos permanecem intactos.
+Dependências: numpy, rasterio, matplotlib. Exige a base original fornecida pelo
+usuário, não distribuída no repositório, e os pacotes públicos 02 e 06.
+Não baixa a base nem utiliza diretórios particulares do autor.
 """
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
@@ -17,6 +18,12 @@ def csv_write(path, rows):
         writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
 
 def run(data_zip, packages, output):
+    if not data_zip.is_file():
+        raise ValueError('Forneça em --dados o ZIP da base original. As imagens e máscaras Emater-MG não são redistribuídas neste repositório.')
+    for name in ('02_continuacao_ate_300_epocas.zip','06_manifestos_e_conferencia.zip'):
+        if not (packages/name).is_file():raise ValueError(f'Pacote público necessário ausente: {name}')
+    from conferir_resultados_publicados import test_reports
+    reports=test_reports()
     import numpy as np
     import rasterio
     from rasterio.io import MemoryFile
@@ -97,8 +104,6 @@ def run(data_zip, packages, output):
                 ax.plot([r['epoch'] for r in hist],[100*r[metric] for r in hist],label=model)
                 ax.set_ylabel(metric+' (%)');ax.grid(alpha=.2);ax.axvline(100,color='gray',linestyle='--')
         axes[-1].set_xlabel('Época');axes[0].legend();fig.tight_layout();fig.savefig(output/'curvas_validacao_reconstruidas.svg');fig.savefig(output/'curvas_validacao_reconstruidas.png',dpi=180);plt.close(fig)
-    with ZipFile(packages/'03_teste_espacial_100_epocas.zip') as archive:
-        reports={m:json.loads(archive.read(m+'/resultado_modelo.json')) for m in ('unet','umamba')}
     table=[]
     right={(r['municipality'],r['filename']):r for r in reports['umamba']['per_patch']}
     for row in reports['unet']['per_patch']:
@@ -121,7 +126,7 @@ def run(data_zip, packages, output):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--dados',type=Path,required=True)
+    p.add_argument('--dados',type=Path,required=True,help='ZIP da base original fornecido pelo usuário; não há download público neste repositório')
     p.add_argument('--pacotes',type=Path,required=True)
     p.add_argument('--saida',type=Path,required=True)
     a=p.parse_args();print(json.dumps(run(a.dados,a.pacotes,a.saida),ensure_ascii=False,indent=2))

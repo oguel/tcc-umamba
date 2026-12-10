@@ -1,0 +1,10 @@
+{
+  "description": "Registros numéricos originais do teste espacial, copiados sem modificar os valores. Não contêm imagens, máscaras, probabilidades por pixel ou pesos.",
+  "source": "resultado_modelo.json de cada rede, no backup original do teste espacial com pesos das épocas 79 e 87.",
+  "new_training": false,
+  "new_inference": false,
+  "sha256": {
+    "unet.json": "508d2ae52d5697020f7dcff99f8bbb4cdb157706cd936f2bb92e1af12eca5c54",
+    "umamba.json": "091d824c3f925684af01878d5da0e28748b8e9bd094f31bb2ca298c594d65844"
+  }
+}

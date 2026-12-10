@@ -1,4 +1,5 @@
 # Protocolo experimental — RGI de Guaxupé (05/11/2026)
+> **Registro de planejamento de 05/11/2026.** Este texto antecede os experimentos concluídos e não é o roteiro atual. Folds, pendências e configurações abaixo descrevem o planejamento daquela data, não uma campanha posteriormente executada. Consulte o [roteiro atual](REPRODUCAO.md) para os dados necessários, os notebooks e os resultados disponíveis. As imagens e máscaras Emater-MG não são redistribuídas no repositório.
 
 ## Escopo
 
@@ -15,7 +16,7 @@
 
 ## Dados recebidos
 
-Armazenamento canônico: `MyDrive/tcc/00_DADOS_OFICIAIS_RGI_GUAXUPE/`
+Organização local utilizada na preparação: a árvore abaixo descreve os arquivos de entrada e não representa um endereço público de download.
 
 ```text
 00_DADOS_OFICIAIS_RGI_GUAXUPE/

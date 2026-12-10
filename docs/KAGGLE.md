@@ -1,4 +1,5 @@
 # Guia de execução — Kaggle (RGI Guaxupé)
+> **Registro de planejamento de 05/11/2026.** Este texto antecede os experimentos concluídos e não é o roteiro atual. Folds, pendências e configurações abaixo descrevem o planejamento daquela data, não uma campanha posteriormente executada. Consulte o [roteiro atual](REPRODUCAO.md) para os dados necessários, os notebooks e os resultados disponíveis. As imagens e máscaras Emater-MG não são redistribuídas no repositório.
 
 ## Por que Kaggle?
 
@@ -10,7 +11,7 @@ inicial trabalha com UMA GPU; 2×T4 não equivale a 32 GB de VRAM unificada.
 
 ## Antes de ativar GPU
 
-1. Confirmar autorização da EMATER para armazenar os dados em uma plataforma externa.\n   **Dataset privado também exige permissão de processamento externo**; não publicar sem licença.
+1. As imagens e máscaras Emater-MG não são redistribuídas neste repositório; a execução pressupõe os dados de entrada correspondentes.
 2. Exportar `00_DADOS_OFICIAIS_RGI_GUAXUPE/Municipios` para um dataset
    com todos os arquivos originais, preservando as subpastas.
 3. A base tem duas pastas exportadas `Municipios-...` e três
@@ -61,9 +62,7 @@ mesmos pares regionais; repita com as duas arquiteturas e mesma semente.
 O teste está **bloqueado por padrão**; a opção `--evaluate-test` deve ser usada só após congelar o protocolo. O teste de 2 épocas é apenas um *smoke test*. Não publicar métricas
 como resultados finais antes da campanha de treino controlada.
 
-Salvar do diretório `/kaggle/working/tcc_rgi/` os pesos, métricas e
-histórico no Google Drive, dentro de artefatos da fase oficial,
-depois de conferir integridade. Não enviar esses arquivos ao GitHub.
+Preservar os pesos, métricas e históricos em uma pasta de resultados após conferir sua integridade. Os pesos e históricos efetivamente publicados estão no catálogo atual; as bases de imagens e máscaras não são redistribuídas.
 
 ## Observações de memória
 

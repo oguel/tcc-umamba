@@ -1,4 +1,5 @@
 # Plano de implementação e validação — TCC U-Mamba / RGI Guaxupé
+> **Registro de planejamento de 05/11/2026.** Este texto antecede os experimentos concluídos e não é o roteiro atual. Folds, pendências e configurações abaixo descrevem o planejamento daquela data, não uma campanha posteriormente executada. Consulte o [roteiro atual](docs/REPRODUCAO.md) para os dados necessários, os notebooks e os resultados disponíveis. As imagens e máscaras Emater-MG não são redistribuídas no repositório.
 
 Atualizado em 05/11/2026. O plano **não** afirma que o treino oficial já ocorreu.
 
@@ -17,7 +18,7 @@ separado para possível validação externa adicional.
 
 ## Fonte de verdade do experimento
 
-- Drive: `MyDrive/tcc/00_DADOS_OFICIAIS_RGI_GUAXUPE/Municipios` e `Cenas`.
+- Insumos locais: pastas `Municipios` e `Cenas`; os dados não são redistribuídos no repositório.
 - Variante oficial: `Patches_P512_S300_NN` (mapeamento nominal completo de\n  imagens/máscaras nas partes 001 e 002); `Fora0_M0` preservada como alternativa.\n- Lote observado: seis conjuntos, 285 patches selecionados; 206 candidatos
   dentro da RGI, 79 de Três Pontas. A contagem deve ser revalidada integralmente.
 - Imagens: GeoTIFF de 10 bandas Sentinel-2, DN uint16, EPSG:32723,
@@ -74,7 +75,7 @@ sobre os dados remanescentes, sem reutilizar o teste final.
 ## Estrutura recomendada para cada rodada (não sobrescrever)
 
 ```text
-MyDrive/tcc/artifacts/official_rgi/
+PASTA_LOCAL_DE_RESULTADOS/
   dataset_versions/<fingerprint>/{manifest,qa,normalization,splits}/
   runs/<run_id>/
     metadata.json          # commit, configuração, hardware, dados
