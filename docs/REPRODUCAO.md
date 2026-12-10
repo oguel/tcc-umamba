@@ -10,38 +10,23 @@ Baixe os anexos numerados da [release de resultados](https://github.com/oguel/tc
 |---|---|---|
 | 01 | Treinamento inicial | Históricos de 100 épocas, melhores pesos e estados finais das duas redes. |
 | 02 | Continuação até 300 épocas | Históricos completos, melhores pesos de validação e registro da retomada. |
-| 03 | Teste espacial | Matrizes de confusão, métricas, máscaras de referência do teste, probabilidades, previsões e painéis. |
 | 04 | Mosaico regional de 2024 | Cenas de origem, cobertura, mapas e concordância entre as previsões. |
 | 05 | Recorte de Monte Belo | Entrada de 512 × 512 pixels e produtos da aplicação exploratória. |
 | 06 | Divisão e conferência | Atribuição dos 206 pares aos conjuntos e registros de conferência. |
 
-**Base completa publicada:** o pacote 07 da [versão de reprodução](https://github.com/oguel/tcc-umamba/releases/tag/reproducao-tcc-2026-v2) fornece os 206 pares originais. O pacote 08 reúne as evidências e os códigos de recomposição; o 09 contém o ensaio histórico separado. Consulte o [catálogo](ACERVO_RESULTADOS.md#complemento-público-de-reprodução) e os hashes dessa versão. Extraia o pacote 07 antes de anexá-lo aos notebooks históricos, preservando as duas partes e a organização interna.
+**Dados não redistribuídos:** as imagens e máscaras fornecidas pela Emater-MG não são publicadas neste repositório. Os pacotes 03, 07, 08 e 09 e os antigos arquivos de manifesto/verificação anexados às releases foram retirados. A repetição integral depende de dispor dos dados de entrada correspondentes.
 
 ## 2. Conferir os números sem GPU
 
-Pré-requisitos: Python 3.10 ou posterior e aproximadamente 200 MB para os pacotes 01, 02, 03 e 06. O conferidor usa somente a biblioteca padrão, não instala PyTorch, não extrai os arquivos e não carrega os pesos.
+Os pacotes 01 e 02 preservam os históricos de treinamento, e o pacote 06 reúne a divisão e registros de conferência. Esses registros podem ser consultados sem executar as redes.
 
-1. Baixe o código deste repositório e abra um terminal na pasta que contém `scripts/`.
-2. Crie uma pasta chamada `pacotes` e coloque nela os quatro ZIPs indicados, com os nomes da release.
-3. Execute:
+**Limitação do conferidor histórico:** `scripts/conferir_resultados_publicados.py` foi escrito para os pacotes 01, 02, 03 e 06. Como o pacote 03 foi retirado, a conferência completa e a opção `--baixar` não podem ser executadas apenas com os anexos atuais. O código histórico permanece documentado, mas não deve ser apresentado como uma verificação integral disponível sem os insumos correspondentes.
 
-```text
-python scripts/conferir_resultados_publicados.py --pacotes pacotes
-```
-
-Para baixar automaticamente os anexos ausentes, use internet e acrescente `--baixar`:
-
-```text
-python scripts/conferir_resultados_publicados.py --pacotes pacotes --baixar
-```
-
-O conferidor valida os arquivos por SHA-256, identifica as redes pelos registros internos, verifica as sequências de épocas, encontra os máximos de IoU de validação e recalcula IoU, F1, precisão, sensibilidade e acurácia a partir das matrizes do teste. Também verifica as 206 identidades e as contagens 89/20/20/77 da divisão. Não depende dos nomes longos das pastas das execuções. Um arquivo ausente ou divergente interrompe a conferência com mensagem de erro; os arquivos existentes não são substituídos.
-
-O resultado deve terminar com `verified: true`, apresentado em JSON. As melhores épocas devem ser 79 e 87 nas rodadas iniciais, e 103 e 275 nos históricos completos, para U-Net e U-Mamba, respectivamente. No teste por ocorrências de pixels, os IoUs arredondados são 74,89% e 71,11%. O sucesso verifica integridade e consistência aritmética; não valida os rótulos nem repete a inferência.
+As melhores épocas registradas são 79 e 87 nas rodadas iniciais, e 103 e 275 nos históricos completos, para U-Net e U-Mamba, respectivamente. O teste por ocorrências de pixels produziu IoU de 74,89% e 71,11%, conforme a monografia. Conferir registros não substitui repetir a inferência nem validar as máscaras.
 
 ## 3. Dados necessários para executar as redes
 
-As imagens são Sentinel-2 Level-2A, da quadrícula 23KLS. As máscaras de referência foram fornecidas pela Emater-MG. A base principal reúne quatro cenas: Cabo Verde, 05/07/2022; Guaxupé, 30/07/2022; Juruaia, 25/06/2022; Muzambinho e Nova Resende, 13/09/2023. Os identificadores completos estão no [catálogo público de cenas](acervo/CATALOGO_CENAS_BASE_PRINCIPAL.csv) e no pacote 08; as datas acima são de aquisição, não de processamento.
+As imagens são Sentinel-2 Level-2A, da quadrícula 23KLS. As máscaras de referência foram fornecidas pela Emater-MG. A base principal reúne quatro cenas: Cabo Verde, 05/07/2022; Guaxupé, 30/07/2022; Juruaia, 25/06/2022; Muzambinho e Nova Resende, 13/09/2023. Os identificadores completos estão no [catálogo público de cenas](acervo/CATALOGO_CENAS_BASE_PRINCIPAL.csv); as datas acima são de aquisição, não de processamento.
 
 Cada par contém um recorte de 512 × 512 pixels e uma máscara alinhada. O deslocamento entre janelas é de 300 pixels. As imagens de origem têm dez bandas; o leitor seleciona as quatro primeiras, B02, B03, B04 e B08, em grade de 10 m. A máscara de referência tem uma banda: 1 = café, 0 = não café na área válida e 255 = ignorar. NoData e zeros inválidos da imagem são excluídos antes dos cálculos.
 
@@ -74,24 +59,18 @@ O notebook 13 inicia com `START_TRAINING=False`; o 14, com `EXECUTAR_TESTE=False
 | Aplicação regional de 2024 | `fce8437a03bacf9ee5f1712d8812951b0a53ff81` |
 | Código de origem U-Mamba | `28459e33ca03769800dd35e23c6e62491d1925b5`, repositório bowang-lab/U-Mamba |
 
-Os notebooks 16 e 19 preservam também os scripts auxiliares de suas execuções. As assinaturas dos arquivos publicados estão em `SHA256SUMS.txt`, na release, e a correspondência com os backups originais está no [manifesto do acervo](acervo/MANIFESTO_PUBLICADO.json).
+Os notebooks 16 e 19 preservam também os scripts auxiliares de suas execuções. Os antigos manifestos e arquivos SHA256SUMS das releases foram retirados porque descreviam anexos removidos. O [manifesto histórico do acervo](acervo/MANIFESTO_PUBLICADO.json) registra a composição anterior e não deve ser interpretado como uma lista de downloads atualmente disponíveis.
 
 O teste espacial e os produtos de 2024 usam os pesos das épocas 79 e 87. Os melhores pesos encontrados até 300 épocas, 103 e 275, foram comparados somente na validação. A continuação não é uma repetição independente com outra semente. Reexecutar o teste já conhecido não o transforma em novo teste cego.
 
-O ensaio com dados históricos de 2016–2018 é separado do experimento principal e mudou a divisão e a validação. Seus 125 pares históricos preparados, código, divisão e resultados estão no pacote 09 da versão de reprodução. A divisão desse ensaio mudou e inclui recortes do teste principal no treino; não permite isolar causalmente o efeito de ampliar a base. As aplicações de 2024 não ampliaram a base de treino e não têm máscaras contemporâneas para medir acurácia. Uma nova GPU, versão de biblioteca ou sequência aleatória pode produzir diferenças numéricas; não se promete identidade de um novo treinamento.
+O ensaio com dados históricos de 2016–2018 é separado do experimento principal e mudou a divisão e a validação. Seus 125 pares históricos preparados não são redistribuídos; o antigo pacote 09 foi retirado. A divisão desse ensaio mudou e inclui recortes do teste principal no treino; não permite isolar causalmente o efeito de ampliar a base. As aplicações de 2024 não ampliaram a base de treino e não têm máscaras contemporâneas para medir acurácia. Uma nova GPU, versão de biblioteca ou sequência aleatória pode produzir diferenças numéricas; não se promete identidade de um novo treinamento.
 
 
-## 6. Recompor evidências a partir da base publicada
+## 6. Recompor evidências com os dados correspondentes
 
-Com Python e as dependências numpy, rasterio e matplotlib, mantenha os ZIPs 01–06 na pasta `pacotes` e o ZIP 07 intacto. Execute, a partir da raiz do repositório:
+A recomposição da geometria, da composição das classes e dos produtos do teste exige os dados originais e os registros correspondentes. O script histórico `scripts/reproduzir_materiais_publicos.py` utiliza os antigos pacotes 03 e 07, que não são mais distribuídos. Portanto, ele não oferece uma recomposição completa apenas com os materiais públicos atuais.
 
-```text
-python scripts/reproduzir_materiais_publicos.py --dados 07_base_principal_206_pares.zip --pacotes pacotes --saida evidencias_recalculadas
-```
-
-O programa recompõe geometria dos 206 recortes, composição das classes nos conjuntos, catálogo, distâncias e gráficos/tabelas a partir dos registros. Não treina nem executa inferência. O [índice atualizado no repositório](acervo/INDICE_EVIDENCIAS_MONOGRAFIA.csv) relaciona cada figura, tabela e quadro ao arquivo e à origem. O pacote 08 é um registro preservado da versão anterior; a Figura 4 corrigida deve ser consultada no repositório, conforme a seção 7 abaixo. As imagens finais arquivadas não devem ser confundidas com uma promessa de reprodução visual idêntica: os geradores originais das Figuras 1 e 2 não foram recuperados. O pacote 08 inclui ainda a recomposição do painel de Monte Belo a partir das previsões arquivadas; isso dispensa obter uma cena nova para consultar aquele painel.
-
-As configurações antigas que mencionam MapBiomas pertencem ao histórico do código; o experimento principal usa o leitor de pares oficiais com máscaras Emater-MG, identificado no protocolo. A publicação não revalida essas referências nem inclui o levantamento vetorial bruto usado antes da preparação das entradas históricas.
+O [índice de evidências](acervo/INDICE_EVIDENCIAS_MONOGRAFIA.csv) foi elaborado para o acervo anterior; referências aos pacotes retirados são localizadores históricos, não downloads disponíveis. Os geradores originais das Figuras 1 e 2 não foram recuperados. A Figura 4 pode ser consultada e gerada conforme a seção seguinte.
 
 ## 7. Diagrama da U-Mamba corrigido em dezembro de 2026
 
@@ -103,4 +82,4 @@ O [gerador autoral corrigido](../scripts/gerar_figura_umamba.py) produz PNG e SV
 python scripts/gerar_figura_umamba.py --saida figuras_atualizadas --fontes C:/Windows/Fonts
 ```
 
-Em outro sistema, forneça em `--fontes` a pasta que contém esses dois arquivos; as fontes não são redistribuídas. A fonte instalada e a versão de Pillow podem afetar a rasterização. O SVG publicado permite consultar o diagrama sem instalar o gerador. O pacote 08 não foi substituído e conserva sua assinatura de integridade original.
+Em outro sistema, forneça em `--fontes` a pasta que contém esses dois arquivos; as fontes não são redistribuídas. A fonte instalada e a versão de Pillow podem afetar a rasterização. O SVG publicado permite consultar o diagrama sem instalar o gerador. O antigo pacote 08 foi retirado da release.
