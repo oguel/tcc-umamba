@@ -30,8 +30,8 @@ O MapBiomas foi examinado como referência na etapa exploratória: classe café 
 
 Os [notebooks 00–12 de setembro](https://github.com/oguel/tcc-umamba/tree/df37706849aec4a9f67a7ae8d413a49b9ca58f89/notebooks) documentam a preparação exploratória, incluindo o MapBiomas, e os primeiros testes técnicos. Os guias [Kaggle](docs/KAGGLE.md) e [protocolo inicial](docs/PROTOCOLO_DEFINITIVO_RGI.md) descrevem a preparação anterior às execuções registradas acima. Consulte os notebooks das revisões indicadas para os experimentos da monografia.
 
-As imagens e máscaras fornecidas pela Emater-MG não são redistribuídas neste repositório. Os pacotes 03, 07, 08 e 09 foram retirados das releases. Permanecem publicados os pacotes 01, 02, 04, 05 e 06. A repetição integral dos experimentos exige dispor dos dados originais; os códigos e registros públicos não os substituem. Imagens de origem Sentinel-2 e máscaras de referência fornecidas pela Emater-MG. Código sob licença MIT.
+As imagens e máscaras fornecidas pela Emater-MG não são redistribuídas neste repositório. Estão publicados os pacotes 01, 02, 04, 05 e 06. A repetição integral dos experimentos exige dispor dos dados originais; os códigos e registros públicos não os substituem. Imagens de origem Sentinel-2 e máscaras de referência fornecidas pela Emater-MG. Código sob licença MIT.
 
-A [release de documentação](https://github.com/oguel/tcc-umamba/releases/tag/reproducao-tcc-2026-v2) registra a retirada dos anexos; não fornece a base principal nem a base histórica.
+A [release de documentação](https://github.com/oguel/tcc-umamba/releases/tag/reproducao-tcc-2026-v2) apresenta o escopo dos códigos, dos procedimentos e dos registros disponíveis.
 
 O [diagrama corrigido da U-Mamba](docs/figuras/figura_04_umamba_corrigida.svg) e seu [gerador](scripts/gerar_figura_umamba.py) acompanham a revisão descritiva de dezembro de 2026. Consulte o [índice atual](docs/acervo/INDICE_EVIDENCIAS_MONOGRAFIA.csv) para distinguir materiais corrigidos das versões históricas preservadas nos ZIPs.

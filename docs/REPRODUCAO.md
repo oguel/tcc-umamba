@@ -14,7 +14,7 @@ Baixe os anexos numerados da [release de resultados](https://github.com/oguel/tc
 | 05 | Recorte de Monte Belo | Entrada de 512 × 512 pixels e produtos da aplicação exploratória. |
 | 06 | Divisão e conferência | Atribuição dos 206 pares aos conjuntos e registros de conferência. |
 
-**Dados não redistribuídos:** as imagens e máscaras fornecidas pela Emater-MG não são publicadas neste repositório. Os pacotes 03, 07, 08 e 09 e os antigos arquivos de manifesto/verificação anexados às releases foram retirados. A repetição integral depende de dispor dos dados de entrada correspondentes.
+**Dados não redistribuídos:** as imagens e máscaras fornecidas pela Emater-MG não são publicadas neste repositório. A repetição integral depende de dispor dos dados de entrada correspondentes.
 
 ## 2. Conferir os números sem GPU
 
@@ -35,7 +35,7 @@ Para baixar somente os três anexos públicos ausentes:
 python scripts/conferir_resultados_publicados.py --pacotes pacotes --baixar
 ```
 
-O conferidor verifica SHA-256 dos pacotes e dos JSONs, as sequências das épocas e as 206 identidades da divisão, e recalcula as métricas a partir das matrizes de confusão. Ele não tenta obter os pacotes retirados. As melhores épocas devem ser 79 e 87 nas rodadas iniciais e 103 e 275 nos históricos completos, para U-Net e U-Mamba, respectivamente. No teste por ocorrências de pixels, os IoUs arredondados são 74,89% e 71,11%.
+O conferidor verifica SHA-256 dos pacotes e dos JSONs, as sequências das épocas e as 206 identidades da divisão, e recalcula as métricas a partir das matrizes de confusão. O download abrange somente os anexos listados no catálogo. As melhores épocas devem ser 79 e 87 nas rodadas iniciais e 103 e 275 nos históricos completos, para U-Net e U-Mamba, respectivamente. No teste por ocorrências de pixels, os IoUs arredondados são 74,89% e 71,11%.
 
 `verified: true` significa integridade e consistência dos registros; não significa nova inferência, validação independente das máscaras ou reprodução do treinamento.
 
@@ -74,11 +74,11 @@ O notebook 13 inicia com `START_TRAINING=False`; o 14, com `EXECUTAR_TESTE=False
 | Aplicação regional de 2024 | `fce8437a03bacf9ee5f1712d8812951b0a53ff81` |
 | Código de origem U-Mamba | `28459e33ca03769800dd35e23c6e62491d1925b5`, repositório bowang-lab/U-Mamba |
 
-Os notebooks 16 e 19 preservam também os scripts auxiliares de suas execuções. O [manifesto atual](acervo/MANIFESTO_PUBLICADO.json) lista apenas os anexos disponíveis e seus hashes. Os JSONs numéricos do teste têm um [manifesto próprio](acervo/resultados_teste/MANIFESTO.json). Os antigos manifestos anexados às releases foram retirados.
+Os notebooks 16 e 19 preservam também os scripts auxiliares de suas execuções. O [manifesto atual](acervo/MANIFESTO_PUBLICADO.json) lista apenas os anexos disponíveis e seus hashes. Os JSONs numéricos do teste têm um [manifesto próprio](acervo/resultados_teste/MANIFESTO.json).
 
 O teste espacial e os produtos de 2024 usam os pesos das épocas 79 e 87. Os melhores pesos encontrados até 300 épocas, 103 e 275, foram comparados somente na validação. A continuação não é uma repetição independente com outra semente. Reexecutar o teste já conhecido não o transforma em novo teste cego.
 
-O ensaio com dados históricos de 2016–2018 é separado do experimento principal e mudou a divisão e a validação. Seus 125 pares históricos preparados não são redistribuídos; o antigo pacote 09 foi retirado. A divisão desse ensaio mudou e inclui recortes do teste principal no treino; não permite isolar causalmente o efeito de ampliar a base. As aplicações de 2024 não ampliaram a base de treino e não têm máscaras contemporâneas para medir acurácia. Uma nova GPU, versão de biblioteca ou sequência aleatória pode produzir diferenças numéricas; não se promete identidade de um novo treinamento.
+O ensaio com dados históricos de 2016–2018 é separado do experimento principal e mudou a divisão e a validação. Seus 125 pares históricos preparados não são redistribuídos. A divisão desse ensaio mudou e inclui recortes do teste principal no treino; não permite isolar causalmente o efeito de ampliar a base. As aplicações de 2024 não ampliaram a base de treino e não têm máscaras contemporâneas para medir acurácia. Uma nova GPU, versão de biblioteca ou sequência aleatória pode produzir diferenças numéricas; não se promete identidade de um novo treinamento.
 
 
 ## 6. Recompor evidências com os dados correspondentes
@@ -103,4 +103,4 @@ O [gerador autoral corrigido](../scripts/gerar_figura_umamba.py) produz PNG e SV
 python scripts/gerar_figura_umamba.py --saida figuras_atualizadas --fontes C:/Windows/Fonts
 ```
 
-Em outro sistema, forneça em `--fontes` a pasta que contém esses dois arquivos; as fontes não são redistribuídas. A fonte instalada e a versão de Pillow podem afetar a rasterização. O SVG publicado permite consultar o diagrama sem instalar o gerador. O antigo pacote 08 foi retirado da release.
+Em outro sistema, forneça em `--fontes` a pasta que contém esses dois arquivos; as fontes não são redistribuídas. A fonte instalada e a versão de Pillow podem afetar a rasterização. O SVG publicado permite consultar o diagrama sem instalar o gerador.

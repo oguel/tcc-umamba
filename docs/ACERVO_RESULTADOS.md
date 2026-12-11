@@ -16,17 +16,17 @@ Os pacotes 01, 02, 04 e 05 preservam integralmente os bytes dos backups recebido
 
 ## Disponibilidade e verificação
 
-Permanecem disponíveis os pacotes 01, 02, 04, 05 e 06. Os pacotes 03, 07, 08 e 09 foram retirados porque incluíam imagens, máscaras ou evidências associadas às bases que não serão redistribuídas.
+Estão disponíveis os pacotes 01, 02, 04, 05 e 06. As imagens e máscaras fornecidas pela Emater-MG não são redistribuídas no repositório.
 
 O [manifesto atual](acervo/MANIFESTO_PUBLICADO.json) lista os cinco anexos disponíveis, os nomes originais e os hashes. Para conferir um ZIP no PowerShell: `Get-FileHash -Algorithm SHA256 .\01_pesos_e_historicos_100_epocas.zip`. Compare o resultado ao campo `sha256` do manifesto e extraia cada pacote em uma pasta separada.
 
-Os [registros numéricos do teste](acervo/resultados_teste/) estão no próprio repositório, com [SHA-256 próprios](acervo/resultados_teste/MANIFESTO.json). São cópias dos dois `resultado_modelo.json` originais, sem imagens ou máscaras, e permitem recalcular as métricas com o [conferidor](../scripts/conferir_resultados_publicados.py). Os antigos manifestos anexados às releases foram retirados porque descreviam a composição anterior.
+Os [registros numéricos do teste](acervo/resultados_teste/) estão no próprio repositório, com [SHA-256 próprios](acervo/resultados_teste/MANIFESTO.json). São cópias dos dois `resultado_modelo.json` originais, sem imagens ou máscaras, e permitem recalcular as métricas com o [conferidor](../scripts/conferir_resultados_publicados.py).
 
 ## Onde encontrar cada evidência
 
 - **Treinamento inicial:** em cada pasta de execução do pacote 01, `invocation.json` registra a configuração; `history.json` registra as 100 épocas; `best_*_rgi.pt` contém os pesos selecionados pela validação; `last.pt` guarda o estado de retomada da época 100. As pastas identificam U-Net e U-Mamba.
 - **Continuação:** no pacote 02, as pastas `unet/` e `umamba/` contêm históricos até 300 épocas e os respectivos pesos. `extensao.json` descreve a extensão. O registro inicial de configuração conserva o orçamento original de 100 épocas; a conclusão até 300 é conferida nos históricos e nos registros de progresso. Essa etapa foi avaliada na validação.
-- **Teste com máscaras:** o antigo pacote 03 foi retirado por incluir máscaras de referência. Seus resultados são apresentados na monografia e nos [JSONs numéricos](acervo/resultados_teste/), sem as imagens e máscaras. O teste utilizou U-Net da época 79 e U-Mamba da época 87.
+- **Teste com máscaras:** os resultados são apresentados na monografia e nos [JSONs numéricos](acervo/resultados_teste/), sem as imagens e máscaras. O teste utilizou U-Net da época 79 e U-Mamba da época 87.
 - **Aplicações em 2024:** nos pacotes 04 e 05, `relatorio.json` documenta cada aplicação; os GeoTIFFs distinguem probabilidades, classificações e concordância. `cenas_stac.json` identifica as cenas do mosaico no pacote 04. O recorte de Monte Belo é uma execução separada e não deve ser somado ao mosaico regional.
 - **Divisão e valores:** o pacote 06 contém `divisao_balanceada_v1.json`, `verificacao_numerica.json` e `MATRIZ_DE_EVIDENCIAS.csv`. Esses registros permitem conferir a atribuição dos recortes e a correspondência dos números da monografia com os artefatos.
 
@@ -34,16 +34,16 @@ Os [registros numéricos do teste](acervo/resultados_teste/) estão no próprio 
 
 O [teste espacial executado](https://github.com/oguel/tcc-umamba/tree/afd587d856835aea0f7c0eafb5d065a9fd598969), a [revisão da continuação do treinamento](https://github.com/oguel/tcc-umamba/tree/19d42d664ddf95114cff1115b8cf2ed71d4e4274) e a [aplicação regional de 2024](https://github.com/oguel/tcc-umamba/tree/fce8437a03bacf9ee5f1712d8812951b0a53ff81) permanecem identificados separadamente. Os hashes da base e da divisão devem ser comparados aos registros da execução antes de reprocessar. Não se deve usar o teste já exposto para escolher hiperparâmetros.
 
-A consulta aos históricos e registros disponíveis não exige treinar novamente. A repetição integral do treinamento exige acesso aos GeoTIFFs e às máscaras da base de entrada, além do ambiente compatível indicado no projeto. A U-Mamba utilizou Linux, CUDA e GPU Tesla T4 no experimento. As imagens e máscaras fornecidas pela Emater-MG não são redistribuídas no repositório. Os antigos pacotes 03 e 07 foram retirados. Os materiais públicos não bastam para repetir integralmente o treinamento e o teste.
+A consulta aos históricos e registros disponíveis não exige treinar novamente. A repetição integral do treinamento exige acesso aos GeoTIFFs e às máscaras da base de entrada, além do ambiente compatível indicado no projeto. A U-Mamba utilizou Linux, CUDA e GPU Tesla T4 no experimento. As imagens e máscaras fornecidas pela Emater-MG não são redistribuídas no repositório. Os materiais públicos não bastam para repetir integralmente o treinamento e o teste.
 
 As imagens são Sentinel-2 e as máscaras de referência foram fornecidas pela Emater-MG. A disponibilização dos artefatos não caracteriza nova validação da referência. As aplicações exploratórias de 2024 não têm máscaras contemporâneas e não fornecem estimativas de acurácia nessas datas. Os melhores pesos encontrados até 300 épocas não foram submetidos a novo teste espacial nem usados para refazer esses mapas.
 
 ## Documentação complementar
 
-A [release de documentação](https://github.com/oguel/tcc-umamba/releases/tag/reproducao-tcc-2026-v2) registra a retirada dos pacotes 07, 08 e 09. Não há download público da base principal nem dos 125 pares históricos nessa release.
+A [release de documentação](https://github.com/oguel/tcc-umamba/releases/tag/reproducao-tcc-2026-v2) apresenta o escopo dos materiais e das condições de execução. Os dados de entrada da base principal e os 125 pares históricos não são redistribuídos.
 
-O [índice de evidências](acervo/INDICE_EVIDENCIAS_MONOGRAFIA.csv) descreve a localização e a disponibilidade atual de cada evidência, sem apontar arquivos retirados como downloads. O pacote 06 permanece como registro histórico. As figuras e os resultados relevantes continuam apresentados na monografia.
+O [índice de evidências](acervo/INDICE_EVIDENCIAS_MONOGRAFIA.csv) descreve a localização e a disponibilidade de cada evidência. O pacote 06 permanece como registro histórico. As figuras e os resultados relevantes continuam apresentados na monografia.
 
 ### Correção descritiva da Figura 4
 
-A Figura 4 da monografia revisada em 09/12/2026 está disponível como [SVG corrigido](figuras/figura_04_umamba_corrigida.svg), com [código de geração](../scripts/gerar_figura_umamba.py) e [instruções](REPRODUCAO.md#7-diagrama-da-u-mamba-corrigido-em-dezembro-de-2026). A imagem antiga do pacote 08, retirado da release, foi substituída na monografia: ela mostrava uma conexão de atalho que não existe na implementação executada. Essa correção não corresponde a novo treinamento ou inferência.
+A Figura 4 da monografia revisada em 09/12/2026 está disponível como [SVG corrigido](figuras/figura_04_umamba_corrigida.svg), com [código de geração](../scripts/gerar_figura_umamba.py) e [instruções](REPRODUCAO.md#7-diagrama-da-u-mamba-corrigido-em-dezembro-de-2026). O diagrama representa a implementação executada no experimento.

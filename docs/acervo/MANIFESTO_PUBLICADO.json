@@ -54,7 +54,7 @@
     }
   ],
   "inventory_date": "2026-12-10",
-  "scope": "Catálogo atual dos cinco anexos disponíveis na release de resultados; os pacotes retirados não são downloads ativos.",
+  "scope": "Catálogo dos cinco anexos disponíveis na release de resultados e dos registros numéricos do teste.",
   "release_url": "https://github.com/oguel/tcc-umamba/releases/tag/resultados-tcc-2026-v1",
   "release_tag": "resultados-tcc-2026-v1",
   "release_id": 463942893,
@@ -67,23 +67,5 @@
     },
     "contains_images_or_masks": false,
     "original_values_preserved": true
-  },
-  "removed_packages": [
-    {
-      "package": "03",
-      "status": "retirado_sem_download"
-    },
-    {
-      "package": "07",
-      "status": "retirado_sem_download"
-    },
-    {
-      "package": "08",
-      "status": "retirado_sem_download"
-    },
-    {
-      "package": "09",
-      "status": "retirado_sem_download"
-    }
-  ]
+  }
 }

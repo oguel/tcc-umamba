@@ -85,7 +85,7 @@ def metrics(confusion: dict) -> dict:
 
 
 def test_reports(root: Path | None = None) -> dict:
-    """Lê somente os dois registros numéricos; não baixa o antigo pacote 03."""
+    """Lê os dois registros numéricos do teste, sem baixar imagens ou máscaras."""
     folder = root or Path(__file__).resolve().parents[1] / "docs/acervo/resultados_teste"
     reports = {}
     manifest = json.loads((folder / "MANIFESTO.json").read_text(encoding="utf-8"))

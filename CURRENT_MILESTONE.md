@@ -14,6 +14,6 @@ O planejamento de novembro permanece em [PLAN.md](PLAN.md), identificado como re
 
 ## Disponibilidade atual
 
-As imagens e máscaras fornecidas pela Emater-MG não são redistribuídas no repositório. Os pacotes 03, 07, 08 e 09 foram retirados das releases. Permanecem os pacotes 01, 02, 04, 05 e 06, os códigos, a documentação e os [registros numéricos do teste](docs/acervo/resultados_teste/).
+As imagens e máscaras fornecidas pela Emater-MG não são redistribuídas no repositório. Estão disponíveis os pacotes 01, 02, 04, 05 e 06, os códigos, a documentação e os [registros numéricos do teste](docs/acervo/resultados_teste/).
 
 O conferidor usa os três pacotes públicos 01, 02 e 06 e os JSONs numéricos presentes no código. Essa conferência não executa treinamento ou inferência, nem valida independentemente as máscaras. A repetição integral dos experimentos depende dos dados originais.
